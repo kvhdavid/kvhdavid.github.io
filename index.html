@@ -3,7 +3,7 @@
 <title>David Khachatryan | System Administrator & Project Lead</title>
 <meta name="description" content="David Khachatryan’s work in Azure, Microsoft 365, network infrastructure and PowerShell automation in South Jersey.">
 <meta property="og:title" content="David Khachatryan | Systems & Infrastructure"><meta property="og:type" content="website"><meta property="og:description" content="Explore my cloud migrations, network builds and workstation automation."><meta property="og:image" content="https://kvhdavid.github.io/preview.png">
-<link rel="icon" href="dk.svg"><link rel="stylesheet" href="style.css"></head>
+<link rel="icon" href="dk.svg"><link rel=stylesheet href=style.css></head>
 <body class="slate"><a class="skip" href="#main">Skip to content</a>
 <div class="wrap"><header><div><div class="brand"><span class="mark">DK<span>.</span></span><button id="mode" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button></div>
 <h1>David Khachatryan</h1><div class="role">System Administrator <span>/</span> Project Lead</div>
@@ -13,9 +13,9 @@
 </div></header>
 <main id="main">
 <section id="about"><h2>About</h2>
-<p>Since 2022, I’ve worked at <strong>Telecorp Technologies</strong>, supporting client networks and leading projects to move applications, email and files to the cloud.</p>
-<p>My favorite problems are the ones where two things seem to contradict each other. A switch can reach the DHCP server, for instance, but a laptop plugged into that same switch can’t get an address.</p>
-<p>Outside of work, I build small tools in Python, including a Discord bot that talks to a language model running on my own hardware.</p></section>
+<p>I'm a systems administrator with a passion for building, maintaining, and automating infrastructure. My interest in networking began with self-hosting game servers for friends and grew into a career in IT.</p>
+<p>Currently, I'm a System Administrator and Project Lead at <strong>Telecorp Technologies</strong>, working across cloud infrastructure, networking, and security.</p>
+<p>Outside of work, I enjoy experimenting with new technologies and building software around my own interests, from retail analytics to personal finance.</p></section>
 <section id="experience"><h2>Experience</h2>
 <article class="job"><small>Jun 2022 — Present</small><h3>System Administrator / Project Lead</h3><strong>Telecorp Technologies</strong> · West Deptford, NJ
 <ul>
@@ -26,7 +26,56 @@
 <li>Configured Fortinet, UniFi and SonicWall firewalls, including filtering policies and site-to-site and point-to-site VPNs.</li>
 <li>Deployed SentinelOne EDR and maintained backups with Datto BCDR and Synology Active Backup.</li>
 <li>Supported Windows and Mac endpoints and diagnosed workstation, server and NAS hardware issues.</li>
-</ul></article></section><section id="projects"><h2>Projects &amp; field notes</h2><div class="cards"><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v16H2zM6 9l3 3-3 3m6 0h5"/></svg></div><small>Personal project</small><h3>Connecting Discord to a local language model</h3><p>I built a Python bot that sends mentions to Ollama and posts the response back in the same channel.</p><div class="tech">Python · Discord · Ollama</div><details><summary>Read project notes</summary><strong>Why the first response failed</strong><p>The request succeeded, but the JSON parser raised an “Extra data” error. Ollama was streaming a series of JSON objects, and my code expected one document.</p><p>I changed the reader to parse each line separately and assemble the response in order. That kept the model running locally while giving people a single reply in Discord.</p></details></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h11a4 4 0 0 0 0-8A7 7 0 0 0 5 9a4.6 4.6 0 0 0 2 9M12 15V8m-3 3 3-3 3 3"/></svg></div><small>Troubleshooting guide</small><h3>The switch can ping. Why can’t the client get an IP?</h3><p>A successful ping from a switch can hide a problem on the path a new device uses to request an address.</p><div class="tech">Cisco Catalyst · VLANs · DHCP</div><details><summary>Read the guide</summary><strong>How I’d narrow it down</strong><p>I’d start with a working port and an affected port. Are they in the expected VLANs? Does the uplink carry the affected VLAN? A ping sourced from the management interface may take an entirely different route.</p><p>If the DHCP server sits on a different subnet, I’d check the relay on the client VLAN interface and look for the request at the server. If an offer goes out, I’d trace the return path. The final test is a fresh lease on the affected port with the expected gateway and DNS settings.</p></details></article><article><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4"/></svg></div><small>Personal project</small><h3>Watching live events over one connection</h3><p>I built a Solana monitor that listens for new tokens and trading activity through a single WebSocket connection.</p><div class="tech">Python · WebSockets · REST APIs</div><details><summary>Read project notes</summary><strong>Separating alerts from lookups</strong><p>The event stream tells me when a token appears. To show more context, I also need information from separate HTTP APIs. A new token can appear on the stream before it shows up in a lookup.</p><p>I used Dexscreener as the first source and GMGN as a fallback. I also added checks for empty responses so a missing record wouldn’t turn into a blank Discord message.</p></details></article></div></section>
-<section id="skills"><h2>Skills</h2><dl><dt>Cloud & M365</dt><dd>Azure, Microsoft 365, Exchange Online, SharePoint</dd><dt>Networking</dt><dd>Fortinet, UniFi, SonicWall, site-to-site and point-to-site VPNs</dd><dt>Security</dt><dd>SentinelOne EDR, firewall policies, filtering, Datto BCDR, Synology Active Backup</dd><dt>Systems</dt><dd>Windows Server, Active Directory, Hyper-V, Windows, macOS</dd><dt>Tools</dt><dd>PowerShell, winget, Datto RMM, Autotask, IT Glue</dd></dl></section>
+</ul></article></section><section id="projects"><h2>Personal projects</h2><div class="cards"><article><small>Personal project · Retail automation</small><h3>Velocity</h3><p>Velocity started as a retail purchasing script. Over the following year, it grew into a dashboard for tracking orders and coordinating eight browser workers across two PCs.</p>
+<div class="tech">Node.js · Express · Playwright · noVNC</div>
+<details class="study"><summary>Inside the architecture</summary>
+<h4>One dashboard, two machines</h4><p>The first PC hosted the dashboard, Express API and four workers. A second PC ran four more. Its agent polled the API for jobs and sent regular heartbeats. After 20 seconds without a check-in, the dashboard marked the machine offline.</p>
+<h4>Live logs and remote access</h4><p>Server-sent events carried logs and task updates to the browser. When a log didn’t explain a failure, I could open the remote desktop in the same dashboard. A WebSocket proxy connected the noVNC viewer to the remote machine.</p>
+<h4>When one worker interrupted another</h4><p>Workers shared a command-line input stream. When one worker finished, it could close the stream while others still needed it. Tracking active workers let the process wait until the last one exited before closing input.</p>
+<h4>Results and limits</h4><p>With both PCs running, I typically saw about 1.5× the throughput of one PC, occasionally approaching 2×. These were informal observations. The second PC added capacity, but the first still hosted the only copy of the running dashboard and API.</p></details></article><article><small>Personal project · Virtualization</small><h3>Flux</h3>
+<p>Flux is a web dashboard for managing iOS virtual machines on Apple silicon. From one browser tab, I could clone a VM, configure its resources and interact with its live display.</p>
+<div class="tech">vphone-cli · macOS · iOS 26</div>
+<details class="study"><summary>Inside the management portal</summary>
+<h4>Provisioning and configuration</h4>
+<p>Flux automated the vphone-cli commands I used to create virtual devices. I could start from scratch or clone an existing VM, then adjust RAM, storage and network settings for each device.</p>
+<h4>Terminal and file access</h4>
+<p>A built-in terminal let me run commands directly in the browser. The directory browser handled file navigation and uploads, so I could put a file in the right directory and work with it from the terminal.</p>
+<h4>Live display and controls</h4>
+<p>The live display let me interact with iOS remotely and check the effect of a change on screen. I could also start, stop or restart individual VMs from the dashboard.</p>
+</details></article></div>
+</section><section id="skills"><h2>Skills</h2><dl><dt>Cloud & M365</dt><dd>Azure, Microsoft 365, Exchange Online, SharePoint</dd><dt>Networking</dt><dd>Fortinet, UniFi, SonicWall, site-to-site and point-to-site VPNs</dd><dt>Security</dt><dd>SentinelOne EDR, firewall policies, filtering, Datto BCDR, Synology Active Backup</dd><dt>Systems</dt><dd>Windows Server, Active Directory, Hyper-V, Windows, macOS</dd><dt>Tools</dt><dd>PowerShell, winget, Datto RMM, Autotask, IT Glue</dd></dl></section>
 <section id="education"><h2>Education</h2><div><small>July 2026</small><h3>AAS in Cybersecurity</h3>Camden County College · Blackwood, NJ</div></section>
-<section id="contact"><h2>Contact</h2><div><a href="mailto:kvhdavid@gmail.com">kvhdavid@gmail.com ↗</a><div class="actions"><a href="https://www.linkedin.com/in/david-khachatryan-ab8387222/">LinkedIn ↗</a><a href="resume.pdf" download="David-Khachatryan.pdf">Download resume ↓</a><a href="#">Back to top ↑</a></div></div></section></main></div><script src="app.js"></script></body></html>
+<section id="contact"><h2>Contact</h2><div><a href="mailto:kvhdavid@gmail.com">kvhdavid@gmail.com ↗</a><div class="actions"><a href="https://www.linkedin.com/in/david-khachatryan-ab8387222/">LinkedIn ↗</a><a href="resume.pdf" download="David-Khachatryan.pdf">Download resume ↓</a><a href="#">Back to top ↑</a></div></div></section></main></div><script>const root=document.body
+const themes=['slate','ember']
+const buttons=[...document.querySelectorAll('aside button')]
+const mode=document.querySelector('#mode')
+const nav=[...document.querySelectorAll('nav a')]
+const sections=nav.map(a=>document.querySelector(a.hash))
+function update(){
+ let index=sections.reduce((n,s,i)=>s.getBoundingClientRect().top<=innerHeight*.28?i:n,0)
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)index=sections.length-1
+ nav.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+}
+function applyTheme(index){
+ root.classList.remove(...themes)
+ root.classList.add(themes[index])
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+ update()
+}
+buttons.forEach((button,i)=>button.onclick=()=>applyTheme(i))
+applyTheme(themes.indexOf(root.classList[0]))
+mode.onclick=()=>{
+ const on=root.classList.toggle('light')
+ mode.setAttribute('aria-pressed',String(on))
+ mode.querySelector('path').setAttribute('d',on?'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10':sun)
+}
+const sun=mode.querySelector('path').getAttribute('d')
+addEventListener('scroll',update,{passive:true})
+addEventListener('resize',update)
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ addEventListener('pointermove',e=>{
+ root.style.setProperty('--x',e.clientX+'px')
+ root.style.setProperty('--y',e.clientY+'px')
+ })
+}
+</script></body></html>

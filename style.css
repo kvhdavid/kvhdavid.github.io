@@ -83,3 +83,4 @@ details[open] summary{margin-bottom:12px}details p{margin-top:10px}
 .cards h3{margin-right:48px}.cards p{line-height:1.65}
 
 .job ul{padding-left:1.1em;margin:20px 0 0}.job li{padding-left:5px;line-height:1.6}.job li+li{margin-top:12px}.job li::marker{color:var(--text);font-size:.78em}.job:hover{background:none}
+.feature figure{margin:20px 0 0}.feature img{width:100%;display:block;border-radius:6px}.feature details strong{display:block;margin-top:20px}.feature h3{margin-right:0}.feature figcaption{margin-top:8px;font-size:13px}.feature summary{cursor:pointer}.study h4{font-size:16px;color:var(--ink);margin:22px 0 0}.cards .study p{margin-top:6px}.cards .study p+p{margin-top:14px}
