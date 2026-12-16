@@ -26,13 +26,7 @@
 <li>Configured Fortinet, UniFi and SonicWall firewalls, including filtering policies and site-to-site and point-to-site VPNs.</li>
 <li>Deployed SentinelOne EDR and maintained backups with Datto BCDR and Synology Active Backup.</li>
 <li>Supported Windows and Mac endpoints and diagnosed workstation, server and NAS hardware issues.</li>
-</ul></article></section><section id="projects"><h2>Personal projects</h2><div class="cards"><article><small>Personal project · Retail automation</small><h3>Velocity</h3><p>Velocity started as a retail purchasing script. Over the following year, it grew into a dashboard for tracking orders and coordinating eight browser workers across two PCs.</p>
-<div class="tech">Node.js · Express · Playwright · noVNC</div>
-<details class="study"><summary>Inside the architecture</summary>
-<h4>One dashboard, two machines</h4><p>The first PC hosted the dashboard, Express API and four workers. A second PC ran four more. Its agent polled the API for jobs and sent regular heartbeats. After 20 seconds without a check-in, the dashboard marked the machine offline.</p>
-<h4>Live logs and remote access</h4><p>Server-sent events carried logs and task updates to the browser. When a log didn’t explain a failure, I could open the remote desktop in the same dashboard. A WebSocket proxy connected the noVNC viewer to the remote machine.</p>
-<h4>When one worker interrupted another</h4><p>Workers shared a command-line input stream. When one worker finished, it could close the stream while others still needed it. Tracking active workers let the process wait until the last one exited before closing input.</p>
-<h4>Results and limits</h4><p>With both PCs running, I typically saw about 1.5× the throughput of one PC, occasionally approaching 2×. These were informal observations. The second PC added capacity, but the first still hosted the only copy of the running dashboard and API.</p></details></article><article><small>Personal project · Virtualization</small><h3>Flux</h3>
+</ul></article></section><section id="projects"><h2>Personal projects</h2><div class="cards"><article><small>Personal project · Virtualization</small><h3>Flux</h3>
 <p>Flux is a web dashboard for managing iOS virtual machines on Apple silicon. From one browser tab, I could clone a VM, configure its resources and interact with its live display.</p>
 <div class="tech">vphone-cli · macOS · iOS 26</div>
 <details class="study"><summary>Inside the management portal</summary>
@@ -43,7 +37,7 @@
 <h4>Live display and controls</h4>
 <p>The live display let me interact with iOS remotely and check the effect of a change on screen. I could also start, stop or restart individual VMs from the dashboard.</p>
 </details></article></div>
-</section><section id="skills"><h2>Skills</h2><dl><dt>Cloud & M365</dt><dd>Azure, Microsoft 365, Exchange Online, SharePoint</dd><dt>Networking</dt><dd>Fortinet, UniFi, SonicWall, site-to-site and point-to-site VPNs</dd><dt>Security</dt><dd>SentinelOne EDR, firewall policies, filtering, Datto BCDR, Synology Active Backup</dd><dt>Systems</dt><dd>Windows Server, Active Directory, Hyper-V, Windows, macOS</dd><dt>Tools</dt><dd>PowerShell, winget, Datto RMM, Autotask, IT Glue</dd></dl></section>
+<div style="margin-top:32px"><h3>Home lab</h3><p>I use Proxmox to run an Active Directory lab, an Ubuntu VM and separate LXC containers for WireGuard and Pi-hole. A Synology NAS stores VM backups and runs Uptime Kuma, so monitoring stays online during Proxmox restarts.</p></div></section><section id="skills"><h2>Skills</h2><dl><dt>Cloud & M365</dt><dd>Azure, Microsoft 365, Exchange Online, SharePoint</dd><dt>Networking</dt><dd>Fortinet, UniFi, SonicWall, site-to-site and point-to-site VPNs</dd><dt>Security</dt><dd>SentinelOne EDR, firewall policies, filtering, Datto BCDR, Synology Active Backup</dd><dt>Systems</dt><dd>Windows Server, Active Directory, Hyper-V, Windows, macOS</dd><dt>Tools</dt><dd>PowerShell, winget, Datto RMM, Autotask, IT Glue</dd></dl></section>
 <section id="education"><h2>Education</h2><div><small>July 2026</small><h3>AAS in Cybersecurity</h3>Camden County College · Blackwood, NJ</div></section>
 <section id="contact"><h2>Contact</h2><div><a href="mailto:kvhdavid@gmail.com">kvhdavid@gmail.com ↗</a><div class="actions"><a href="https://www.linkedin.com/in/david-khachatryan-ab8387222/">LinkedIn ↗</a><a href="resume.pdf" download="David-Khachatryan.pdf">Download resume ↓</a><a href="#">Back to top ↑</a></div></div></section></main></div><script>const root=document.body
 const themes=['slate','ember']
